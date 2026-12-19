@@ -11,6 +11,6 @@ HTTPServer(('0.0.0.0',int(os.environ.get('PORT','7860'))),H).serve_forever()
 " &
 export DSH_HOME=/data/.dsh HOME=/data
 while true; do
-  /opt/ds-harness-remote/bin/dsh --profile web || true
+  /opt/dsh-remote/bin/dsh --profile web || true
   echo "dsh exited, restart in 5s"; sleep 5
 done
