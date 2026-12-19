@@ -1,5 +1,6 @@
 #!/bin/bash
-mkdir -p /data/.dsh
+mkdir -p /tmp/.dsh
+cp -a /data/.dsh/. /tmp/.dsh/ 2>/dev/null || true
 PORT="${PORT:-7860}" python3 -c "
 import os
 from http.server import HTTPServer,BaseHTTPRequestHandler
@@ -9,7 +10,7 @@ class H(BaseHTTPRequestHandler):
  def log_message(self,*a): pass
 HTTPServer(('0.0.0.0',int(os.environ.get('PORT','7860'))),H).serve_forever()
 " &
-export DSH_HOME=/data/.dsh HOME=/data
+export DSH_HOME=/tmp/.dsh HOME=/tmp
 while true; do
   /opt/dsh-remote/bin/dsh --profile web || true
   echo "dsh exited, restart in 5s"; sleep 5
