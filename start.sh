@@ -1,5 +1,5 @@
 #!/bin/bash
-mkdir -p /tmp/.dsh
+rm -rf /tmp/.dsh/profiles && mkdir -p /tmp/.dsh
 PORT="${PORT:-7860}" python3 -c "
 import os
 from http.server import HTTPServer,BaseHTTPRequestHandler
