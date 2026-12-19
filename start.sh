@@ -6,14 +6,18 @@ import os,urllib.request
 from http.server import BaseHTTPRequestHandler,HTTPServer
 class H(BaseHTTPRequestHandler):
  def do_GET(self):
+  import urllib.error
+  req=urllib.request.Request('http://127.0.0.1:3080'+self.path,headers={'Host':'127.0.0.1:3080'})
   try:
-   r=urllib.request.urlopen('http://127.0.0.1:3080'+self.path,timeout=10)
-   d=r.read();self.send_response(r.status)
-   for k,v in r.headers.items():
-    if k.lower() not in ('transfer-encoding','content-length'):self.send_header(k,v)
-   self.send_header('Content-Length',str(len(d)));self.end_headers();self.wfile.write(d)
-  except Exception as e:
-   self.send_response(200);self.end_headers();self.wfile.write(b'DSH Remote Host running')
+   r=urllib.request.urlopen(req,timeout=10)
+  except urllib.error.HTTPError as e:
+   r=e
+  except Exception:
+   self.send_response(200);self.end_headers();self.wfile.write(b'DSH Remote Host running');return
+  d=r.read();self.send_response(r.status)
+  for k,v in r.headers.items():
+   if k.lower() not in ('transfer-encoding','content-length'):self.send_header(k,v)
+  self.send_header('Content-Length',str(len(d)));self.end_headers();self.wfile.write(d)
  def log_message(self,*a):pass
 HTTPServer(('0.0.0.0',int(os.environ.get('PORT','7860'))),H).serve_forever()
 PY
