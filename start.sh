@@ -4,12 +4,15 @@ export DSH_HOME=/tmp/.dsh HOME=/tmp DSH_COMMAND=/opt/dsh-remote/bin/dsh DSH_REMO
 cat > /tmp/proxy.py <<'PY'
 import os,urllib.request
 from http.server import BaseHTTPRequestHandler,HTTPServer
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*a,**k):return None
 class H(BaseHTTPRequestHandler):
  def do_GET(self):
   import urllib.error
-  req=urllib.request.Request('http://127.0.0.1:3080'+self.path,headers={'Host':'127.0.0.1:3080'})
+  req=urllib.request.Request('http://127.0.0.1:3080'+self.path,headers={'Host':'127.0.0.1:3080','Cookie':self.headers.get('Cookie','')})
+  opener=urllib.request.build_opener(NoRedirect)
   try:
-   r=urllib.request.urlopen(req,timeout=10)
+   r=opener.open(req,timeout=10)
   except urllib.error.HTTPError as e:
    r=e
   except Exception:
