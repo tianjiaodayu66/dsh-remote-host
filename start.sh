@@ -9,7 +9,7 @@ class H(BaseHTTPRequestHandler):
  def log_message(self,*a): pass
 HTTPServer(('0.0.0.0',int(os.environ.get('PORT','7860'))),H).serve_forever()
 " &
-export DSH_HOME=/tmp/.dsh HOME=/tmp DSH_INSTALL_ROOT=/tmp/dsh-remote
+export DSH_HOME=/tmp/.dsh HOME=/tmp DSH_COMMAND=/opt/dsh-remote/bin/dsh
 if [ -n "$REG_TOKEN" ]; then curl -fsSL https://dsh.r2049.cn/app/install.sh -o /tmp/dsh-install.sh && bash /tmp/dsh-install.sh --token "$REG_TOKEN" || true; fi
 while true; do
   /opt/dsh-remote/bin/dsh --profile web || true
