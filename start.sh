@@ -1,5 +1,5 @@
 #!/bin/bash
-rm -rf /tmp/.dsh/profiles && mkdir -p /tmp/.dsh
+mkdir -p /tmp/.dsh
 export DSH_HOME=/tmp/.dsh HOME=/tmp DSH_COMMAND=/opt/dsh-remote/bin/dsh DSH_REMOTE_AUTOSTART=0
 echo "REG_TOKEN set: ${REG_TOKEN:+yes}" >> /tmp/.dsh/dsh-remote-install.log
 if [ -n "$REG_TOKEN" ]; then curl -fsSL https://dsh.r2049.cn/app/install.sh -o /tmp/dsh-install.sh && bash /tmp/dsh-install.sh --token "$REG_TOKEN" || true; cat /tmp/.dsh/dsh-remote-install.log 2>/dev/null || true; fi
