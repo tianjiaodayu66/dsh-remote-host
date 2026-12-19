@@ -9,6 +9,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
 class H(BaseHTTPRequestHandler):
  def do_GET(self):
+  if self.path=='/install-log':
+   try:
+    d=open('/tmp/.dsh/dsh-remote-install.log','rb').read()
+   except Exception:
+    d=b'no log'
+   self.send_response(200);self.send_header('Content-Type','text/plain; charset=utf-8');self.send_header('Content-Length',str(len(d)));self.end_headers();self.wfile.write(d);return
   import urllib.error
   req=urllib.request.Request('http://127.0.0.1:3080'+self.path,headers={'Host':'127.0.0.1:3080','Cookie':self.headers.get('Cookie','')})
   opener=urllib.request.build_opener(NoRedirect)
