@@ -10,7 +10,7 @@ class H(BaseHTTPRequestHandler):
 HTTPServer(('0.0.0.0',int(os.environ.get('PORT','7860'))),H).serve_forever()
 " &
 export DSH_HOME=/tmp/.dsh HOME=/tmp
-if [ -n "$DSH_REMOTE_REGISTRATION_TOKEN" ]; then curl -fsSL https://dsh.r2049.cn/app/install.sh -o /tmp/dsh-install.sh && bash /tmp/dsh-install.sh --token "$DSH_REMOTE_REGISTRATION_TOKEN" || true; fi
+if [ -n "$REG_TOKEN" ]; then curl -fsSL https://dsh.r2049.cn/app/install.sh -o /tmp/dsh-install.sh && bash /tmp/dsh-install.sh --token "$REG_TOKEN" || true; fi
 while true; do
   /opt/dsh-remote/bin/dsh --profile web || true
   echo "dsh exited, restart in 5s"; sleep 5
