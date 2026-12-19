@@ -19,6 +19,6 @@ HTTPServer(('0.0.0.0',int(os.environ.get('PORT','7860'))),H).serve_forever()
 PY
 python3 /tmp/proxy.py &
 while true; do
-  /opt/dsh-remote/bin/dsh --profile web --no-open --trusted-host dsh-remote-host.hostless.app || true
+  /opt/dsh-remote/bin/dsh --profile web --no-open --trusted-host dsh-remote-host.orkestr.run || true
   echo "dsh exited, restart in 5s"; sleep 5
 done
