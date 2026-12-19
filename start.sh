@@ -1,7 +1,6 @@
 #!/bin/bash
-mkdir -p /tmp/.dsh
+rm -rf /tmp/.dsh/profiles && mkdir -p /tmp/.dsh
 export DSH_HOME=/tmp/.dsh HOME=/tmp DSH_COMMAND=/opt/dsh-remote/bin/dsh DSH_REMOTE_AUTOSTART=0
-if [ -n "$REG_TOKEN" ]; then curl -fsSL https://dsh.r2049.cn/app/install.sh -o /tmp/dsh-install.sh && bash /tmp/dsh-install.sh --token "$REG_TOKEN" || true; fi
 cat > /tmp/proxy.py <<'PY'
 import os,urllib.request
 from http.server import BaseHTTPRequestHandler,HTTPServer
